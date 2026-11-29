@@ -21,7 +21,7 @@ AyugeSpiderTools 3.19.1 (Preview: TBD)
 
 ... ...
 
-AyugeSpiderTools 3.19.0 (Preview: TBD)
+AyugeSpiderTools 3.19.0 (2026-11-29)
 ======================================
 
 New features
