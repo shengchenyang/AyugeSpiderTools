@@ -4,7 +4,7 @@
 Release notes
 =============
 
-AyugeSpiderTools 3.19.0 (Preview: TBD)
+AyugeSpiderTools 3.19.1 (Preview: TBD)
 ======================================
 
 此部分用于展示下一版本更新预览。
@@ -19,6 +19,11 @@ AyugeSpiderTools 3.19.0 (Preview: TBD)
 当然也可以直接 ``pip install git+https://github.com/shengchenyang/AyugeSpiderTools.git`` 来\
 安装预发布包。
 
+... ...
+
+AyugeSpiderTools 3.19.0 (Preview: TBD)
+======================================
+
 New features
 ------------
 
@@ -26,7 +31,7 @@ New features
 
   (:commit:`19c348cf6e7fb68d8ed543b0b5a0a97aa1d840ec`)
 
-- 适配 v1,v2, v3 所有版本的 Nacos 的获取配置方法。
+- 适配 v1, v2, v3 所有版本的 Nacos 的获取配置方法。
 
   (:commit:`3a6fde18c2267e3290bb373a49c5a0903fb07e45`)
 
@@ -41,7 +46,12 @@ Improvements
 
   (:commit:`0a024b2909e3c8797972626d2122cc3807690815`)
 
-... ...
+Documentation
+-------------
+
+- 在文档中添加交互式的向导，方便快速上手。
+
+  (:commit:`dccf5963e9474c6e8c39d256121e9c7ec8a80b35`)
 
 AyugeSpiderTools 3.18.0 (2026-10-31)
 ====================================
