@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
 from urllib.parse import parse_qs, urlparse
 
+from ayugespidertools.common.confighandler import ConfigRegistry
 from ayugespidertools.common.encryption import Encrypt
 from ayugespidertools.common.multiplexing import ReuseOperation
 from ayugespidertools.config import logger
@@ -117,7 +118,10 @@ class Tools(AppConfManageMixin):
         else:
             raise ValueError(f"Unsupported configuration format for {conf_name}")
 
-        _conf = conf_data.get(conf_name, {})
+        conf_key = (
+            ConfigRegistry.target_for(conf_name) if format == "ini" else conf_name
+        )
+        _conf = conf_data.get(conf_key, {})
         if not _conf:
             logger.info(
                 f"Configuration section {conf_name} is not set in {remote_type}"

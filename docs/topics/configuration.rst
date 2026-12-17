@@ -71,20 +71,20 @@ Consul 中无缝使用。
 
    .. code-block:: hcl
 
-      # 不再支持 hcl 的格式解析，推荐使用 json 或 yaml 的方式。
+      # 不再支持 hcl 的格式解析，推荐使用 ini，json 或 yaml 的方式。
 
    .. code-block:: xml
 
-      <!-- 不再支持 xml 的格式解析，推荐使用 json 或 yaml 的方式。 -->
+      <!-- 不再支持 xml 的格式解析，推荐使用 ini，json 或 yaml 的方式。 -->
 
 .. versionchanged:: VERSION
 
 .. note::
 
-   在此版本中去除了 xml 和 hcl 格式的解析，只保留使用度更高的 ini，json 和 yaml 格式，其中 json、yaml \
-   和 ini 的 ``[xx:yy]`` 等写法风格兼容。
+   在此版本中去除了 xml 和 hcl 格式的解析，只保留使用度更高的 INI，JSON 和 YAML 格式，其中 JSON、YAML \
+   和 INI 的 ``[xx:yy]`` 等写法风格兼容。
 
-   注意，不要在 Nacos 和 Consul 上使用 xml 和 hcl 的配置，即使本库的旧版本也是有兼容问题。
+   注意，不要在 Nacos 和 Consul 上使用 XML 和 HCL 的配置，即使本库的旧版本也是有兼容问题。
 
 .. versionadded:: VERSION
 
@@ -94,6 +94,9 @@ Consul 中无缝使用。
 
    注意，在 Nacos 配置 INI 时选择 TEXT 格式，然后 .conf 中 [nacos] 的 format 要设置为 ini 即可；Consul \
    则直接设置后，同样设置 .conf 中 [consul] 的 format 为 ini 即可。
+
+   但是 Consul 推荐在较新版本中使用 INI 格式，因为 Consul 旧版本只有 JSON，HCL，YAML 和 XML 的方式，\
+   但是我测试旧版本可以随便选格式直接传 INI 格式也可以，只是会影响 Consul 的 UI 语法告警而程序运行正常。
 
 [nacos]
 =======
