@@ -77,7 +77,7 @@ Consul 中无缝使用。
 
       <!-- 不再支持 xml 的格式解析，推荐使用 ini，json 或 yaml 的方式。 -->
 
-.. versionchanged:: VERSION
+.. versionchanged:: 3.19.1
 
 .. note::
 
@@ -86,7 +86,7 @@ Consul 中无缝使用。
 
    注意，不要在 Nacos 和 Consul 上使用 XML 和 HCL 的配置，即使本库的旧版本也是有兼容问题。
 
-.. versionadded:: VERSION
+.. versionadded:: 3.19.1
 
 .. note::
 

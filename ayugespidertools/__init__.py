@@ -19,4 +19,4 @@ __all__ = [
     "logger",
 ]
 
-__version__ = "3.19.0"
+__version__ = "3.19.1"
