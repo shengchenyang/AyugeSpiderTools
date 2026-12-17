@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 
     from ayugespidertools.common.typevars import Str_Lstr
 
-RemoteFormatStr = Literal["json", "hcl", "yaml", "xml"]
+RemoteFormatStr = Literal["json", "hcl", "yaml", "xml", "ini"]
 RemoteTypeStr = Literal["consul", "nacos"]
 RemoteConfNameStr = Literal[
     "mongodb",
@@ -104,7 +104,9 @@ class Tools(AppConfManageMixin):
         token: str | None = None,
     ) -> dict:
         conf_value = cls.get_remote_kvs(url, remote_type, token)
-        if format == "json":
+        if format == "ini":
+            conf_data = cls.ini_parser(conf_value)
+        elif format == "json":
             conf_data = json.loads(conf_value)
         elif format == "xml":
             conf_data = cls.xml_parser(conf_value)

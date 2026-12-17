@@ -1,4 +1,5 @@
 import base64
+from configparser import ConfigParser
 from typing import NoReturn
 
 from ayugespidertools.exceptions import UnsupportedError
@@ -13,6 +14,11 @@ except ImportError:
     pass
 
 __all__ = ["AppConfManageMixin", "EncryptMixin"]
+
+
+class _IniConfigParser(ConfigParser):
+    def optionxform(self, optionstr: str) -> str:
+        return optionstr
 
 
 class EncryptMixin:
@@ -49,3 +55,9 @@ class AppConfManageMixin:
         raise UnsupportedError(
             "XML configuration format is not supported. Please use JSON or YAML instead."
         )
+
+    @staticmethod
+    def ini_parser(data: str) -> dict:
+        parser = _IniConfigParser(interpolation=None)
+        parser.read_string(data)
+        return {section: dict(parser[section]) for section in parser.sections()}
