@@ -95,8 +95,8 @@ YAML 的对应配置。推荐使用适用性更广的 JSON 方式。
    :widths: 10, 15, 30
 
    "url", "_", "nacos 服务对应的链接，若有鉴权参数请在 url 中构建。"
-   "format", "参数可选 json, xml, yaml", "nacos url 配置中对应的格式解析方法，支持 json，
-   xml，yaml 解析。请优先使用 json 和 xml 来解析，yaml 解析需要安装 ayugespidertools[all] 依赖。"
+   "format", "参数可选 json, yaml", "nacos url 配置中对应的格式解析方法，支持 json，
+   yaml 解析。请优先使用 json 和 yaml 来解析，yaml 解析需要安装 ayugespidertools[all] 依赖。"
    "token", "可选，默认空", "用于配置 nacos v3 版本 accessToken 参数。"
 
 .. versionadded:: 3.19.0
@@ -118,8 +118,8 @@ YAML 的对应配置。推荐使用适用性更广的 JSON 方式。
    :widths: 10, 15, 30
 
    "url", "_", "consul 服务对应的链接。"
-   "format", "参数可选 json, xml, yaml, hcl", "consul url 配置中对应的格式解析方法，支持 json，
-   xml，yaml，hcl 解析，推荐 json 解析格式。hcl 和 yaml 解析需要安装 ayugespidertools[all] 依赖。"
+   "format", "参数可选 json, yaml", "consul url 配置中对应的格式解析方法，支持 json，
+   yaml 解析，推荐 json 解析格式。yaml 解析需要安装 ayugespidertools[all] 依赖。"
    "token", "可选，默认空", "consul token 参数。"
 
 [mysql]

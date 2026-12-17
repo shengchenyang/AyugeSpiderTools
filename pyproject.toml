@@ -127,6 +127,20 @@ version = "{current_version}"'''
 replace = '''name = "ayugespidertools"
 version = "{new_version}"'''
 
+[[tool.bumpversion.files]]
+glob = "docs/**/*.rst|ayugespidertools/**/*.py"
+search = '^([ \t]*\.\.[ \t]+versionadded::[ \t]+)VERSION([ \t]*)$'
+replace = '\g<1>{new_version}\g<2>'
+regex = true
+ignore_missing_version = true
+
+[[tool.bumpversion.files]]
+glob = "docs/**/*.rst|ayugespidertools/**/*.py"
+search = '^([ \t]*\.\.[ \t]+versionchanged::[ \t]+)VERSION([ \t]*)$'
+replace = '\g<1>{new_version}\g<2>'
+regex = true
+ignore_missing_version = true
+
 [tool.pytest.ini_options]
 xfail_strict = true
 python_files = ["test_*.py", "__init__.py"]
