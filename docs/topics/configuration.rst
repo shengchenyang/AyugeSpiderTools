@@ -27,6 +27,64 @@ Introduction
 支持。startproject 生成的 .conf 的示例文件中，各 section 中的配置不是必须都要设置才行，你不需要的或\
 者只想使用项目中的默认设置而快速上手时，可只设置必须参数即可，不需要的设置可以保持注释状态或直接删除。
 
+以下以 ``VIT/.conf`` 模板中的部分配置为例，展示本地 .conf 中 ini 配置在 Nacos 和 Consul 的其他 JSON，\
+YAML 的对应配置。推荐使用适用性更广的 JSON 方式。
+
+.. tab-set-code::
+   :no-sync:
+
+   .. code-block:: ini
+
+      [mongodb:uri]
+      uri=mongodb://user:password@host:port/database?authSource=*&authMechanism=*
+
+      [custom_section]
+      custom_option=custom_value
+      custom_int=1
+      custom_bool=true
+      custom_float=3.1415926
+
+   .. code-block:: json
+
+      {
+        "mongodb:uri": {
+          "uri": "mongodb://user:password@host:port/database?authSource=*&authMechanism=*"
+        },
+        "custom_section": {
+          "custom_option": "custom_value",
+          "custom_int": 1,
+          "custom_bool": true,
+          "custom_float": 3.1415926
+        }
+      }
+
+   .. code-block:: yaml
+
+      mongodb:uri:
+        uri: mongodb://user:password@host:port/database?authSource=*&authMechanism=*
+      custom_section:
+        custom_option: custom_value
+        custom_int: 1
+        custom_bool: true
+        custom_float: 3.1415926
+
+   .. code-block:: hcl
+
+      # 不再支持 hcl 的格式解析，推荐使用 json 或 yaml 的方式。
+
+   .. code-block:: xml
+
+      <!-- 不再支持 xml 的格式解析，推荐使用 json 或 yaml 的方式。 -->
+
+.. versionchanged:: VERSION
+
+.. note::
+
+   在此版本中去除了 xml 和 hcl 格式的解析，只保留使用度更高的 json 和 yaml 格式，且和 ini 的 \
+   ``[xx:yy]`` 的写法风格兼容，配置更直观高效且方便维护。
+
+   注意，不要在 Nacos 和 Consul 上使用 xml 和 hcl 的配置，即使本库的旧版本也是有兼容问题。
+
 [nacos]
 =======
 

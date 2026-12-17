@@ -1,8 +1,9 @@
 import base64
-import xml.etree.ElementTree as ET
+from typing import NoReturn
+
+from ayugespidertools.exceptions import UnsupportedError
 
 try:
-    import hcl2
     import mmh3
     import yaml
     from Crypto.Cipher import PKCS1_v1_5 as Cipher_pkcsl_v1_5
@@ -34,19 +35,17 @@ class EncryptMixin:
 
 class AppConfManageMixin:
     @staticmethod
-    def hcl_parser(data: str) -> dict:
-        return hcl2.loads(data)
+    def hcl_parser(data: str) -> NoReturn:
+        raise UnsupportedError(
+            "HCL configuration format is not supported. Please use JSON or YAML instead."
+        )
 
     @staticmethod
     def yaml_parser(data: str) -> dict:
         return yaml.safe_load(data)
 
     @staticmethod
-    def xml_parser(data: str) -> dict:
-        root = ET.fromstring(data)  # noqa: S314
-        conf_data: dict = {}
-        for child in root:
-            conf_data[child.tag] = {}
-            for sub_child in child:
-                conf_data[child.tag][sub_child.tag] = sub_child.text
-        return conf_data
+    def xml_parser(data: str) -> NoReturn:
+        raise UnsupportedError(
+            "XML configuration format is not supported. Please use JSON or YAML instead."
+        )
