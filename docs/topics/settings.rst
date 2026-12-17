@@ -58,13 +58,15 @@ Default: ``False``
 ``mysql_engine`` 和 ``mysql_engine_conn``；如果是 ``postgresql`` 场景，打开此项会激活 \
 ``postgres_engine`` 和 ``postgres_engine_conn``;
 
+.. _setting-app-conf-manage:
+
 APP_CONF_MANAGE
 ===============
 
 Default: ``False``
 
 开启远程配置服务，支持 ``consul`` 和 ``nacos`` 工具，配合 ``VIT_DIR`` 中的 ``.conf`` 中的对应 \
-consul 或 nacos 链接配置使用。如果两者都有，那优先取值 consul，即优先级 consul 大于 nacos。
+[consul] 或 [nacos] 链接配置使用。如果两者都有，那优先取值 consul，即优先级 consul 大于 nacos。
 
 AIOHTTP_CONFIG
 ==============

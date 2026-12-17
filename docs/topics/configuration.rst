@@ -27,8 +27,9 @@ Introduction
 支持。startproject 生成的 .conf 的示例文件中，各 section 中的配置不是必须都要设置才行，你不需要的或\
 者只想使用项目中的默认设置而快速上手时，可只设置必须参数即可，不需要的设置可以保持注释状态或直接删除。
 
-以下以 ``VIT/.conf`` 模板中的部分配置为例，展示本地 .conf 中 ini 配置在 Nacos 和 Consul 的其他 JSON，\
-YAML 的对应配置。推荐使用适用性更广的 JSON 方式。
+以下以 ``VIT/.conf`` 模板中的部分配置为例，展示本地 .conf 中 ini 配置在 Nacos 和 Consul 的其他 INI，\
+JSON，YAML 的对应配置。推荐使用适用性更广的 INI 或 JSON 方式，本地的 .conf 的 INI 配置可在 Nacos 和 \
+Consul 中无缝使用。
 
 .. tab-set-code::
    :no-sync:
@@ -80,23 +81,33 @@ YAML 的对应配置。推荐使用适用性更广的 JSON 方式。
 
 .. note::
 
-   在此版本中去除了 xml 和 hcl 格式的解析，只保留使用度更高的 json 和 yaml 格式，且和 ini 的 \
-   ``[xx:yy]`` 的写法风格兼容，配置更直观高效且方便维护。
+   在此版本中去除了 xml 和 hcl 格式的解析，只保留使用度更高的 ini，json 和 yaml 格式，其中 json、yaml \
+   和 ini 的 ``[xx:yy]`` 等写法风格兼容。
 
    注意，不要在 Nacos 和 Consul 上使用 xml 和 hcl 的配置，即使本库的旧版本也是有兼容问题。
+
+.. versionadded:: VERSION
+
+.. note::
+
+   支持本地 .conf 的配置直接在 Nacos 和 Consul 中无缝使用，方便用户在多配置管理场景中使用。
+
+   注意，在 Nacos 配置 INI 时选择 TEXT 格式，然后 .conf 中 [nacos] 的 format 要设置为 ini 即可；Consul \
+   则直接设置后，同样设置 .conf 中 [consul] 的 format 为 ini 即可。
 
 [nacos]
 =======
 
-`Nacos`_ 可用于远程配置管理服务，可以更敏捷和容易地管理微服务平台。
+`Nacos`_ 可用于远程配置管理服务，可以更敏捷和容易地管理微服务平台。需要设置 scrapy 的 \
+:ref:`APP_CONF_MANAGE <setting-app-conf-manage>` 参数才能开启此功能。
 
 .. csv-table::
    :header: "参数名", "参数备注", "描述"
    :widths: 10, 15, 30
 
    "url", "_", "nacos 服务对应的链接，若有鉴权参数请在 url 中构建。"
-   "format", "参数可选 json, yaml", "nacos url 配置中对应的格式解析方法，支持 json，
-   yaml 解析。请优先使用 json 和 yaml 来解析，yaml 解析需要安装 ayugespidertools[all] 依赖。"
+   "format", "参数可选 ini，json，yaml", "nacos url 配置中对应的格式解析方法，支持 ini, json，
+   yaml 解析。请优先使用 ini 和 json 来解析，yaml 解析需要安装 ayugespidertools[all] 依赖。"
    "token", "可选，默认空", "用于配置 nacos v3 版本 accessToken 参数。"
 
 .. versionadded:: 3.19.0
@@ -111,15 +122,16 @@ YAML 的对应配置。推荐使用适用性更广的 JSON 方式。
 ========
 
 `Consul`_ 的配置管理功能同 nacos，是本库提供的另一选择。但请注意：consul 比 nacos 的优先级更高，如果\
-两者都配置了会优先使用 consul 配置。不同的是配置中的鉴权 token 参数独立了出来。
+两者都配置了会优先使用 consul 配置。不同的是配置中的鉴权 token 参数独立了出来。需要设置 scrapy 的 \
+:ref:`APP_CONF_MANAGE <setting-app-conf-manage>` 参数才能开启此功能。
 
 .. csv-table::
    :header: "参数名", "参数备注", "描述"
    :widths: 10, 15, 30
 
    "url", "_", "consul 服务对应的链接。"
-   "format", "参数可选 json, yaml", "consul url 配置中对应的格式解析方法，支持 json，
-   yaml 解析，推荐 json 解析格式。yaml 解析需要安装 ayugespidertools[all] 依赖。"
+   "format", "参数可选 ini，json，yaml", "consul url 配置中对应的格式解析方法，支持 ini，json，
+   yaml 解析，推荐 ini 解析格式。yaml 解析需要安装 ayugespidertools[all] 依赖。"
    "token", "可选，默认空", "consul token 参数。"
 
 [mysql]
