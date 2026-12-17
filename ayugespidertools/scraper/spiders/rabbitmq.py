@@ -46,13 +46,11 @@ class AyuRabbitMQSpider(AyuSpider):
 
     async def start(self):
         self.slog.info("Starting RabbitMQ consumer (async start)")
-        spider = cast("AyuRabbitMQSpider", self.crawler.spider)
-        connection = await RabbitMQAsyncPortal(db_conf=spider.task_mq_conf).connect()
+        connection = await RabbitMQAsyncPortal(db_conf=self.task_mq_conf).connect()
         async with connection:
-            queue_name = self.rabbitmq_conf.queue
             channel: aio_pika.abc.AbstractChannel = await connection.channel()
             queue: aio_pika.abc.AbstractQueue = await channel.declare_queue(
-                queue_name,
+                self.task_mq_conf.queue,
                 durable=True,
                 auto_delete=False,
             )
