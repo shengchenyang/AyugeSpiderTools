@@ -4,7 +4,7 @@
 Release notes
 =============
 
-AyugeSpiderTools 3.19.1 (Preview: TBD)
+AyugeSpiderTools 3.19.2 (Preview: TBD)
 ======================================
 
 此部分用于展示下一版本更新预览。
@@ -20,6 +20,26 @@ AyugeSpiderTools 3.19.1 (Preview: TBD)
 安装预发布包。
 
 ... ...
+
+AyugeSpiderTools 3.19.1 (2026-12-17)
+======================================
+
+Deprecations
+------------
+
+- 移除对 Nacos 和 Consul 中的 hcl 和 xml 配置的解析功能，只推荐在远程配置中使用 json 和 yaml 的方式，\
+  可以和本地 ini 的风格统一且兼容。
+
+  (:commit:`781a88962dd55748a5850fcdd5e77dcda53dc586`)
+
+Bug fixes
+---------
+
+- 解决在使用 AyuRabbitMQSpider 的分布式时，在 .conf 或远程配置中填写完 [spider:<spider_name>] 和\
+  其中的 task_mq 对应的 [<task_mq 值>] 配置后，还需要再次设置 [mq] 的冗余配置。[mq] 的配置只在用户有\
+  推送到 mq 的需求时才需要配置。
+
+  (:commit:`84ce7f4a1d1bd1b34da7a9d6ca90628530f8b667`)
 
 AyugeSpiderTools 3.19.0 (2026-11-29)
 ======================================
