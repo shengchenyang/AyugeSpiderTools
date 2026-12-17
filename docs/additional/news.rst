@@ -27,10 +27,18 @@ AyugeSpiderTools 3.19.1 (2026-12-17)
 Deprecations
 ------------
 
-- 移除对 Nacos 和 Consul 中的 hcl 和 xml 配置的解析功能，只推荐在远程配置中使用 json 和 yaml 的方式，\
+- 移除对 Nacos 和 Consul 中的 hcl 和 xml 配置的解析功能，只推荐在远程配置中使用 ini，json 和 yaml 的方式，\
   可以和本地 ini 的风格统一且兼容。
 
   (:commit:`781a88962dd55748a5850fcdd5e77dcda53dc586`)
+
+New features
+------------
+
+- 添加支持本地 .conf 的 INI 配置无缝添加到 Nacos 或 Consul 中，减少用户转化为 JOSN 或 YAML 的步骤；\
+  但 .conf 中 [nacos] 和 [consul] 的 format 依旧默认 json 保证向后兼容。
+
+  (:commit:`b67a8f5066a6b52aca50f52a478493b3b4ad450e`)
 
 Bug fixes
 ---------
