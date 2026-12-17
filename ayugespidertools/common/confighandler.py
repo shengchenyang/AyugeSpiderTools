@@ -96,6 +96,12 @@ class ConfigRegistry:
                 inner_settings[handler.target] = handler.parse(cfg)
         return inner_settings
 
+    @classmethod
+    def target_for(cls, section: str) -> str:
+        """Return the settings key produced for a registered section."""
+        handler = cls._handlers.get(section)
+        return handler.target if handler is not None else section
+
 
 @ConfigRegistry.register(section="spider:", target="AYUSPIDERS_CONFIG", is_spider=True)
 class SpiderHandler(ConfigHandler):
@@ -213,12 +219,12 @@ class OracleHandler(ConfigHandler):
             "password": oracle_section.get("password", None),
             "service_name": oracle_section.get("service_name", None),
             "thick_lib_dir": oracle_section.get("thick_lib_dir", False),
-            "disable_oob": oracle_section.get("disable_oob", False),
+            "disable_oob": oracle_section.getboolean("disable_oob", False),
             "authentication_mode": oracle_section.get("authentication_mode", "DEFAULT"),
-            "min": oracle_section.get("pool_min", 10),
-            "max": oracle_section.get("pool_max", 20),
-            "increment": oracle_section.get("pool_increment", 2),
-            "timeout": oracle_section.get("pool_timeout", 60),
+            "min": oracle_section.getint("pool_min", 10),
+            "max": oracle_section.getint("pool_max", 20),
+            "increment": oracle_section.getint("pool_increment", 2),
+            "timeout": oracle_section.getint("pool_timeout", 60),
         }
 
 
