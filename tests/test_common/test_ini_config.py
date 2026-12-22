@@ -1,20 +1,8 @@
 from configparser import ConfigParser
-from pathlib import Path
-
-import pytest
 
 from ayugespidertools.common.confighandler import ConfigRegistry
 from ayugespidertools.common.multiplexing import ReuseOperation
 from ayugespidertools.common.utils import Tools
-from tests import tests_dir
-
-
-@pytest.fixture
-def ini_config_file(tmp_path):
-    source = Path(tests_dir, "docs/files/.conf_test")
-    config_file = tmp_path / ".conf"
-    config_file.write_bytes(source.read_bytes())
-    return config_file
 
 
 def test_ini_parser_matches_local_conf(ini_config_file):

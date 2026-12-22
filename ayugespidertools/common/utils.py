@@ -33,7 +33,7 @@ RemoteConfNameStr = Literal[
     "elasticsearch",
     "oracle",
     "oss:ali",
-    "rabbitmq",
+    "mq",
     "kafka",
     "proxy",
 ]
