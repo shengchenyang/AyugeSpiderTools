@@ -1,0 +1,96 @@
+nacos:
+  url: http://127.0.0.1:8848/nacos/v3/client/cs/config?dataId=*&groupName=*
+  token: nacos_token
+  format: ini
+consul:
+  url: http://127.0.0.1:8500/v1/kv/prod/*?dc=dc1&raw=true
+  token: consul_token
+  format: ini
+spider:demo_mq_task:
+  name: demo_mq_task
+  task_mq: demo_mq_task_mq
+  result_mq_queue1: ""
+  result_mq_queue2: ""
+  result_mq_queuen: ""
+demo_mq_task_mq:
+  virtualhost: demo_mq_task_mq_virtualhost
+  queue: demo_mq_task_mq_queue
+  username: demo_mq_task_mq_username
+  password: demo_mq_task_mq_password
+  host: 127.0.0.1
+  port: 5672
+mysql:
+  user: mysql_user
+  password: mysql_password
+  database: mysql_database
+  host: localhost
+  port: 3306
+  engine: InnoDB
+  insert_ignore: true
+  odku_enable: true
+mongodb:uri:
+  uri: mongodb://user:password@host:port/database?authSource=*&authMechanism=*
+mongodb:
+  database: mongodb_database
+  user: mongodb_user
+  password: mongodb_password
+  host: localhost
+  port: 27017
+  authsource: mongodb_authsource
+  authMechanism: SCRAM-SHA-1
+postgresql:
+  user: postgresql_user
+  password: postgresql_password
+  database: postgresql_database
+  host: 127.0.0.1
+  port: 15432
+  charset: UTF8
+elasticsearch:
+  hosts: https://127.0.0.1:9200
+  index_class: {"settings":{"number_of_shards": 2}}
+  user: elasticsearch_user
+  password: elasticsearch_password
+  verify_certs: true
+  ca_certs: /xx/http_ca.crt
+mq:
+  exchange: ""
+  virtualhost: mq_virtualhost
+  queue: mq_queue
+  username: mq_username
+  password: mq_password
+  host: 127.0.0.1
+  port: 5672
+oracle:
+  user: oracle_user
+  password: oracle_password
+  service_name: oracle_service_name
+  host: localhost
+  port: 1521
+  min: 10
+  max: 20
+  increment: 2
+  timeout: 60
+  authentication_mode: DEFAULT
+  disable_oob: true
+kafka:
+  bootstrap_servers: 127.0.0.1:9092
+  topic: kafka_topic
+  key: kafka_key
+  security_protocol: SASL_PLAINTEXT
+  sasl_mechanism: PLAIN
+  user: kafka_user
+  password: kafka_password
+proxy:
+  proxy: http://user:password@host:port
+oss:ali:
+  access_key: oss_access_key
+  access_secret: oss_access_secret
+  endpoint: https://oss-cn-xx.aliyuncs.com
+  bucket: oss_bucket
+  doc: oss_doc
+  full_link_enable: false
+custom_section:
+  custom_option: custom_value
+  custom_int: 1
+  custom_bool: true
+  custom_float: 3.1415926

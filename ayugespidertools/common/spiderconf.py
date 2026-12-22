@@ -137,7 +137,7 @@ class OracleConfProduct(Product[OracleConf]):
 class MQConfProduct(Product[MQConf]):
     def get_conn_conf(self, settings: Settings, remote_option: dict) -> MQConf | None:
         if settings.get("APP_CONF_MANAGE", False):
-            remote_conf = Tools.fetch_remote_conf(conf_name="rabbitmq", **remote_option)
+            remote_conf = Tools.fetch_remote_conf(conf_name="mq", **remote_option)
             return MQConf(**remote_conf) if remote_conf else None
 
         local_conf = settings.get("MQ_CONFIG")

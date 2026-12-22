@@ -31,7 +31,6 @@ host=localhost
 port=3306
 engine=InnoDB
 insert_ignore=true
-; insert_ignore=false
 odku_enable=true
 
 [mongodb:uri]
@@ -59,7 +58,6 @@ hosts=https://127.0.0.1:9200
 index_class={"settings":{"number_of_shards": 2}}
 user=elasticsearch_user
 password=elasticsearch_password
-; init=true
 verify_certs=true
 ca_certs=/xx/http_ca.crt
 
