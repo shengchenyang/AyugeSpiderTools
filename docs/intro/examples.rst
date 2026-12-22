@@ -17,8 +17,7 @@
 1.1. 方式一：ayugespidertools
 ---------------------------------
 
-通过跑通本库 Github 中的 GIF 示例，具体请点击跳转至 `AyugeSpiderTools`_ 查看。若不是很熟悉 Scrapy\
-库，可选择先查看本文档中的示例教程。
+如果你熟悉 Scrapy 开发，可通过查看本文档中的 :doc:`交互式向导 <guide>` 来快速上手。
 
 1.2. 方式二：DemoSpider
 --------------------------
@@ -91,59 +90,5 @@
    + 34).demo_conf: 支持从 .conf 中获取自定义配置
    + 38).demo_mq_task: 支持从 mq 中获取采集任务
 
-基本查看以上 spider 即可了解使用方法，但有些示例还是不够详细，对以上内容进行补充。
-
-- 以上场景有需要 consul 或 nacos 上的相关配置的示例，与 .conf 中的配置内容一致，以下为 json\
-  格式配置的示例：
-
-.. code:: json
-
-   {
-       "mysql":{
-           "host":"***",
-           "port":3306,
-           "user":"***",
-           "password":"***",
-           "database":"***",
-           "charset":"选填：默认 utf8mb4"
-       },
-       "mongodb":{
-           "host":"***",
-           "port":27017,
-           "user":"***",
-           "password":"***",
-           "database":"***",
-           "authsource":"***",
-           "authMechanism":"选填：默认 SCRAM-SHA-1"
-       },
-       "postgresql": {
-           "host":"***",
-           "port":5432,
-           "user":"***",
-           "password":"***",
-           "database":"***",
-           "charset":"选填：默认 UTF8"
-       },
-       "mq":{
-           "host":"***",
-           "port":5672,
-           "username":"***",
-           "password":"***",
-           "virtualhost":"***",
-           "queue":"***",
-           "exchange":"***",
-           "routing_key":"***"
-       },
-       "kafka":{
-           "bootstrap_servers":"127.0.0.1:9092 #若多个用逗号分隔",
-           "topic":"***",
-           "key":"***"
-       },
-       "proxy":{
-           "proxy":"http://user:password@host:port"
-       }
-   }
-
-.. _AyugeSpiderTools: https://github.com/shengchenyang/AyugeSpiderTools
 .. _DemoSpider: https://github.com/shengchenyang/DemoSpider
 .. _ayugespidertools github README.md: https://github.com/shengchenyang/AyugeSpiderTools#readme
