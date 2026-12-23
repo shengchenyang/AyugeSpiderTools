@@ -200,6 +200,15 @@ def test_getattr_field_in_fields():
         _ = cur_item.name
 
 
+def test_setattr_rejects_field_assignment():
+    item = AyuItem(title="original")
+    with pytest.raises(AttributeError) as exc_info:
+        item.title = "updated"
+
+    assert str(exc_info.value) == "use item['title'] = value to set field value"
+    assert item["title"] == "original"
+
+
 def test_iter_over_fields():
     item = AyuItem(_table="users", title="hello")
     item["age"] = 18
