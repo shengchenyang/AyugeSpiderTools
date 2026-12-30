@@ -1,0 +1,290 @@
+==================
+2026 Release notes
+==================
+
+AyugeSpiderTools 3.19.1 (2026-12-17)
+======================================
+
+Deprecations
+------------
+
+- 移除对 Nacos 和 Consul 中的 hcl 和 xml 配置的解析功能，只推荐在远程配置中使用 ini，json 和 yaml 的方式，\
+  可以和本地 ini 的风格统一且兼容。
+
+  (:commit:`781a88962dd55748a5850fcdd5e77dcda53dc586`)
+
+New features
+------------
+
+- 添加支持本地 .conf 的 INI 配置无缝添加到 Nacos 或 Consul 中，减少用户转化为 JOSN 或 YAML 的步骤；\
+  但 .conf 中 [nacos] 和 [consul] 的 format 依旧默认 json 保证向后兼容。
+
+  (:commit:`b67a8f5066a6b52aca50f52a478493b3b4ad450e`)
+
+Bug fixes
+---------
+
+- 解决在使用 AyuRabbitMQSpider 的分布式时，在 .conf 或远程配置中填写完 [spider:<spider_name>] 和\
+  其中的 task_mq 对应的 [<task_mq 值>] 配置后，还需要再次设置 [mq] 的冗余配置。[mq] 的配置只在用户有\
+  推送到 mq 的需求时才需要配置。
+
+  (:commit:`84ce7f4a1d1bd1b34da7a9d6ca90628530f8b667`)
+
+AyugeSpiderTools 3.19.0 (2026-11-29)
+======================================
+
+New features
+------------
+
+- 更新 scrapy 依赖为 2.20.0。
+
+  (:commit:`19c348cf6e7fb68d8ed543b0b5a0a97aa1d840ec`)
+
+- 适配 v1, v2, v3 所有版本的 Nacos 的获取配置方法。
+
+  (:commit:`3a6fde18c2267e3290bb373a49c5a0903fb07e45`)
+
+Improvements
+------------
+
+- 优化使用 aiohttp 请求时参数传递方式，不再通过 meta 保存而是 request 属性，避免污染用户侧的 meta 数据。
+
+  (:commit:`389e4917458558e3bef63e4bab96ec37c7c52832`)
+
+- 优化使用 curl_cffi 请求时参数传递方式，不再通过 meta 保存而是 request 属性，避免污染用户侧的 meta 数据。
+
+  (:commit:`0a024b2909e3c8797972626d2122cc3807690815`)
+
+Documentation
+-------------
+
+- 在文档中添加交互式的向导，方便快速上手。
+
+  (:commit:`dccf5963e9474c6e8c39d256121e9c7ec8a80b35`)
+
+AyugeSpiderTools 3.18.0 (2026-10-31)
+====================================
+
+Deprecations
+------------
+
+- 移除对 python3.10 的支持。
+
+  (:commit:`fb78e012c7432197cf9864733e29cb4b9c21172a`)
+
+- postgresql 的 AyuItem 更新/去重实现方式由 INSERT INTO … ON CONFLICT 改为 MERGE INTO，保持和 oracle 一致，使其更易用；pg 数据库版本\
+  在 15 及以上的可无损升级，在 15 版本以下的可以把 AyuAsyncPostgresPipeline 改为 AyuAsyncPostgresLegacyPipeline，把 AyuFtyPostgresPipeline \
+  改为 AyuFtyPostgresLegacyPipeline，把 AyuTwistedPostgresPipeline 改为 AyuTwistedPostgresLegacyPipeline，即可保持与之前运行效果\
+  一致。
+
+  (:commit:`3378f8f313ff0be778a163563d0ddce2f95a2a81`)
+
+Bug fixes
+---------
+
+- 整理库中依赖的 GenSql 部分，统一数据库 sql 语句生成格式，若你有单独使用 ayugespidertools.common.sqlformat 部分的功能，请在测试兼容后再尝\
+  试升级，若没有单独引用则无需担心。
+
+  (:commit:`dafa048f7d8e3b9074100bee76af663834a02232`)
+
+New features
+------------
+
+- AyuItem 支持了大小写敏感功能，比如 pg 和 oracle 可以指定表及字段为大写或小写了，来兼容可能存在的 pg 或 \
+  oracle 表中的字段大小写问题。示例：
+
+  (:commit:`dafa048f7d8e3b9074100bee76af663834a02232`)
+
+.. code-block:: python
+
+   from ayugespidertools.items import AyuItem
+
+   # 以 pg 的 AyuItem 场景为例：
+   octree_text = "AyugeSpiderTools 一目了然"
+   item = AyuItem(
+       OCTREE_HREF="intro/overview.html",
+       OCTREE_TEXT=octree_text,
+       _update_keys={"OCTREE_HREF"},
+       _update_rule={
+           "OCTREE_TEXT": octree_text,
+       },
+       _table="public.ARTICLE_TABLE",
+   )
+
+- oracle 存储场景添加 AyuAsyncOraclePipeline 的连接池配置参数的可自定义功能。
+
+  (:commit:`ccf7637c492e4d3ef7cc2bb2562b12f9e47efb0b`)
+
+Improvements
+------------
+
+- pipelines 中关于数据库的配置问题优化为更清晰的报错。
+
+  (:commit:`488735953f458059b082850cb46ae69acf3b9e40`)
+
+
+AyugeSpiderTools 3.17.0 (2026-09-26)
+====================================
+
+New features
+------------
+
+- genspider 命令添加支持可自定义 spider 模板的功能。
+
+  (:commit:`094930846059ec35648f45b12d54dd8951cff7da`)
+
+- 更新 scrapy 依赖为 2.19.0。
+
+  (:commit:`678a92d91b511aab71c27ed11442dad75f75d493`)
+
+- ali oss 存储场景的支持库由 oss2 更新为 alibabacloud_oss_v2，并在 .conf 中添加 region 的配置参数，\
+  默认为空，但会自动获取 region 保持与旧版本一致，但最好自行添加此配置，并在测试正常后再尝试更新到正式项目。
+
+  (:commit:`ed447d435d9803bfb1342ffac70e0c67d52f626d`)
+
+Improvements
+------------------
+
+- AyuItem 添加 copy.copy() 的浅拷贝的调用支持。
+
+  (:commit:`2d375d420acc62dad047b6ff582fe9e699183464`)
+
+AyugeSpiderTools 3.16.0 (2026-08-09)
+====================================
+
+New features
+------------
+
+- database 添加 kafka 的统一连接接口。
+
+  (:commit:`21aada5dbfb818c58395a7958eb43c60a639efc0`)
+
+- 添加 oracle 的连接配置 disable_oob 参数，默认 false 与原功能保持一致。
+
+  (:commit:`e6c761164e737b19d3191350c861fcb429cb6d68`)
+
+- 更新 scrapy 依赖为 2.17.0。
+
+  (:commit:`8d47c27ba6c673c8195542e50068acfeef27958e`)
+
+  (:commit:`15ea0a2a534333f4ed90c23fa449bfd87e325ba2`)
+
+Improvements
+------------------
+
+- 项目管理由 poetry + pyenv 改为 uv。
+
+  (:commit:`cf59fd6fdee9b70c66f7e130482e32ec254d3aa7`)
+
+- 更新 AyuItem 实现方式，使更易理解和维护；添加 copy 和 deepcopy 方便用户使用。
+
+  (:commit:`61689ede5f9428f5765c24bf61aca89054e8802d`)
+
+- es 存储场景依赖的库由已不维护的 elasticsearch-dsl 改为 elasticsearch。
+
+  (:commit:`5198a404dc540cc25ade8abe6a9a9418fc0f7c20`)
+
+AyugeSpiderTools 3.15.0 (2026-06-07)
+====================================
+
+New features
+------------
+
+- 添加通过 curl_cffi 的请求方式。
+
+  (:commit:`479ccc2f2bc66a2b515373a15bd893c01da4f322`)
+
+- 兼容 middlewares 和 pipelines 的模块导入方式，不只支持字符串的方式。
+
+  (:commit:`710acbe631e95b5a6b97e812bae1d001ca5ae883`)
+
+- 更新 scrapy 依赖。
+
+  (:commit:`c74f402671ba2bfdd179c5e35b49192be2e890b5`)
+
+Bug fixes
+---------
+
+- 解决 aiohttp 错误并重试请求时自定义参数失效问题。
+
+  (:commit:`691d4cc373acc2acf8dcd509c5b77bfbde21b737`)
+
+Code optimizations
+------------------
+
+- 优化 .conf 中 rabbitmq 分发任务的配置示例模版。
+
+  (:commit:`1606fd72eb294d65add884ee46d2cec3766dbfb8`)
+
+  (:commit:`b981ef020211589a339d98588baff45f2b9bd16d`)
+
+AyugeSpiderTools 3.14.1 (2026-03-22)
+====================================
+
+Cleanups & Refactoring
+----------------------
+
+- 将 middlewares 改为 downloadermiddlewares 和 spidermiddlewares，用户使用方法无影响。
+
+  (:commit:`178039884e78ef63bf5f4efe5c856f441654f593`)
+
+New features
+------------
+
+- 添加 rabbitmq spider 用于使用 mq 来分发任务，可更方便地实现分布式部署，也可实现基于 mq 的任务消费和分发的效果。具体的示例请查看 DemoSpider \
+  项目中的 demo_mq_task。
+
+  (:commit:`0e81b0078d57ae39392e0a75bb26a025af191572`)
+
+- 添加 rabbitmq 的快速连接方式 RabbitMQPortal 和 RabbitMQAsyncPortal。
+
+  (:commit:`1eb582c6865d43d87d440dc5ee1f1d3da11545cf`)
+
+  (:commit:`b669a176c1a15c7afd75aba8d6c76c4aa914673e`)
+
+- 添加 rabbitmq 存储场景时，可在 yield item 时自定义 queue。
+
+  (:commit:`4f92e0cb267f6e6ade6fe61821530e530d9e98d9`)
+
+- 更新 scrapy 依赖。
+
+  (:commit:`18f0b8ccb0d976882574643dd9a7c6e45bd139ab`)
+
+AyugeSpiderTools 3.14.0 (2026-01-25)
+====================================
+
+Deprecations
+------------
+
+- 移除对 python3.9 的支持。
+
+  (:commit:`651b0d85ee5fc33a4616ef76c2d9b206b782d601`)
+
+- 删除自带的固定代理商的中间件，改为更通用的代理中间件。如果不满足此示例，你可以通过本库支持的自定义配置\
+  解析功能来自行实现定制代理功能，你也可以使用本库支持的使用 aiohttp 请求的方式在 yield AiohttpRequest 时\
+  设置代理参数，请自行选择喜欢的方式。示例请查看 DemoSpider 项目中的 demo_proxy。
+
+  (:commit:`d433f48307c002777cddf7365a416546d7d268b0`)
+
+- 删除 AyuItem 中早已不再推荐的 _mongo_update_rule 和 _mongo_update_keys 的参数，新版本一定要切\
+  换为通用的 _update_rule 和 _update_keys 参数。
+
+  (:commit:`0628fa1307fbccdc347aee6124e5272f30ddcf09`)
+
+New features
+------------
+
+- 更新 scrapy 依赖，并更新为最新推荐的写法。
+
+  (:commit:`722e434b3d5dc6cf3d90b9c24b64f4f99255c502`)
+
+Code optimizations
+------------------
+
+- 优化配置解析。
+
+  (:commit:`040947e848012a84c6ba21868ee7c7484d61b09b`)
+
+- 更新依赖版本。
+
+  (:commit:`64c504f1ba076e568192607c0c99c751a7865ab5`)
