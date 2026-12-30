@@ -1,0 +1,293 @@
+==================
+2025 Release notes
+==================
+
+AyugeSpiderTools 3.13.4 (2025-11-22)
+====================================
+
+New features
+------------
+
+- kafka 场景添加认证的可选配置。
+
+  (:commit:`2883b32bb0cdd0cd55b3bcd52143da20de8a4246`)
+
+Code optimizations
+------------------
+
+- 将 AyuItem DataItem 场景中的 _table 改为可选参数，以更符合直觉的在 kafka，mq 等场景中使用。但还是推荐在非场景功能需要时，使用简洁模式赋值。
+
+  (:commit:`8a33756994572fd1cef377b2d761fd686915639f`)
+
+- scrapy 依赖更新为最新的 2.13.4。
+
+  (:commit:`b0cf7f6e8785615ef2d55afa67b8f3d49f31c9d8`)
+
+AyugeSpiderTools 3.13.3 (2025-10-26)
+====================================
+
+Deprecation removals
+--------------------
+
+- 移除早已不再支持的 sqlalchemy 部分，想保持使用也可方便地自行构建，更推荐 AyuItem 自带更新去重和 ayugespidertools.utils.database 的方式。
+
+  (:commit:`778c12a2ceef482561ecd1e505e24218afa40178`)
+
+Bug fixes
+---------
+
+- 解决使用新 AyuItem 时造成 mq，kafka，es 的不兼容报错问题。
+
+  (:commit:`0515815e0422bc2b4e0653164cfb783ed56a75a5`)
+
+  (:commit:`333289397128debf0a2ccfd01e6046e1792f5475`)
+
+  (:commit:`06071118306cbcc50a6a20fc303449b6e1fd089d`)
+
+
+AyugeSpiderTools 3.13.2 (2025-10-07)
+====================================
+
+Bug fixes
+---------
+
+- 解决 postgresql 的协程 pipeline 缺失返回 item 的问题，可能会造成在多 pipeline 场景时异常的错误。
+
+  (:commit:`83463832f5ca50580badaa13bff8ecf6f06c49fa`)
+
+- 解决 oracledb 自带去重更新场景中，在 AyuItem 的 _update_keys 参数为 None 时，会造成更新所有字段的错误。
+
+  (:commit:`70299c44a2f627727321bb2b38bc8f2aef15ddbd`)
+
+Code optimizations
+------------------
+
+- AyuItem 添加上 _mongo_update_rule 和 _mongo_update_keys 参数的过期警告，会在下一 minor 版本中彻底删除。
+
+  (:commit:`6a2a52464af7de04c1b60a6fd66d9aec57ecd28c`)
+
+- 将格式化工具替换为 ruff，方便新开发环境的配置。
+
+  (:commit:`9477277b6db8caf3e2713cfeb7b3a40392765b83`)
+
+- 优化 sql 构建，去除多余的空格。
+
+  (:commit:`e4507093c57c8751541c8737d17937fdba6a53a4`)
+
+AyugeSpiderTools 3.13.1 (2025-09-16)
+====================================
+
+Code optimizations
+------------------
+
+- AyuItem 的自带去重更新方法 mongodb 的实现由 find_one_and_update 替换为效率更高的 update_one。
+
+  (:commit:`84914a31d3d873ee5331e31e2a36f56eec8637de`)
+
+- genspider 生成爬虫示例文件改为目前版本推荐的方法。
+
+  (:commit:`c289315fd3f88d69a02ce2cec9e043d550debb9c`)
+
+- 固定 ci/cd 依赖库版本，完善 windows test ci 场景，优化测试稳定等。
+
+  (:commit:`d4a05464b236e1867f55cbcdb5423f7f88b82a22`)
+
+  (:commit:`bfd27f1e6b8c91139c4cc06fcc272edf4b2ce35c`)
+
+AyugeSpiderTools 3.13.0 (2025-08-25)
+====================================
+
+全新版本中添加了更简洁的入库更新功能，可以通过 AyuItem 的内置参数即可达到根据自定义查询规则来决定对已存在\
+数据进行更新或忽略。具体示例请在 DemoSpider 项目中查看。
+
+请在测试正常后再尝试升级使用。
+
+New features
+------------
+
+- 添加 mongodb, mysql, postgresql, oracle 基于 AyuItem 的内置更新规则。
+
+  (:commit:`fc4516ac565abbc04fc118d8282f97d5bb1036e8`)
+
+  (:commit:`75c03b6640162e0123daffeddadfdd3e2227e888`)
+
+  (:commit:`99b0ff39c0e3e5db5ce32128a399b82d57b5eebf`)
+
+  (:commit:`5111894286508d9016f11feb63ae1def8fde0561`)
+
+  (:commit:`6afd08870e79460d1d1f7bbbf6fd464950d665ad`)
+
+- 添加 oracle asyncio 的示例。
+
+  (:commit:`ecebc552796e7fab1d07e8e5316109d0319afb85`)
+
+
+AyugeSpiderTools 3.12.3 (2025-07-06)
+====================================
+
+New features
+------------
+
+- scrapy 依赖更新为最新的 2.13.3。
+
+  (:commit:`2315301f5ea1dd2fc48162c86837085a1cc71661`)
+
+Code optimizations
+------------------
+
+- 去除多余的依赖。
+
+  (:commit:`2315301f5ea1dd2fc48162c86837085a1cc71661`)
+
+AyugeSpiderTools 3.12.2 (2025-06-22)
+====================================
+
+New features
+------------
+
+- python 3.13 support。
+
+  (:commit:`1a221d90061addc68f6feed98043e83267c95cbd`)
+
+Code optimizations
+------------------
+
+- 添加 github action 打包上传的流程。
+
+  (:commit:`1a221d90061addc68f6feed98043e83267c95cbd`)
+
+AyugeSpiderTools 3.12.1 (2025-06-15)
+====================================
+
+New features
+------------
+
+- oracle 存储场景添加 authentication_mode 的配置参数，默认 DEFAULT 与旧版本保持一致。
+
+  (:commit:`511821177288cd7e2499dd3f87943399388e1bf7`)
+
+- aiohttp 请求的场景支持 yarl.URL 类型参数。
+
+  (:commit:`8727d69f58bd6b59d9e1dc9e3d80ed2575d38a39`)
+
+- scrapy 依赖更新为最新的 2.13.2。
+
+ (:commit:`50e2a23a3715fbdb8318b457d8162590f3f2ce27`)
+
+Bug fixes
+---------
+
+- 解决文件下载本地的场景未保存的问题。
+
+  (:commit:`614f3d670718badd27618b134e66d6c783ca114a`)
+
+AyugeSpiderTools 3.12.0 (2025-05-20)
+====================================
+
+Deprecations
+------------
+
+- DATABASE_ENGINE_ENABLED 配置项弃用声明，我将在新方法 ayugespidertools.utils.database 稳定后的\
+  下一个 major 版本（且在至少半年之后）才会考虑删除它。
+
+  (:commit:`1430dfaa9e06335eaf3d237d777e1ed84f14b7a6`)
+
+New features
+------------
+
+- scrapy 依赖更新为最新的 2.13.0。
+
+  (:commit:`a8dd8d306c3bdc9cfd1e1019fbbc552243311b4a`)
+
+- 生成的模版修改为 scrapy 新版本推荐的风格写法。
+
+  (:commit:`c7929064c5fcf5076e6a9eaec3aed57a23b4f0f6`)
+
+- 添加 Mysql, MongoDB，PostgreSQL 的链接管理，方便创建和使用当前配置中的数据库链接。
+
+  (:commit:`1430dfaa9e06335eaf3d237d777e1ed84f14b7a6`)
+
+- 添加根据 redis 查询去重的基础方法。
+
+  (:commit:`ae657fc7ba50d758fe3f773f4357252fd132ce70`)
+
+- 添加 Mysql INSERT IGNORE 的配置选项，默认与旧版本保持一致。
+
+  (:commit:`84004430f619a6d9dbe08c54774773833bf2fd4c`)
+
+Code optimizations
+------------------
+
+- 更新 ci/cd 依赖库版本，文档依赖及版本。
+
+  (:commit:`42e8e699f327bb65d64e4d1346b0b19fdfbcdb66`)
+
+- 解决一些 type hint, mypy check 和文档的问题。
+
+AyugeSpiderTools 3.11.2 (2025-03-30)
+====================================
+
+New features
+------------
+
+- 添加 mq(aio-pika) 的 async 管道模版示例。请在 DemoSpider 中 demo_mq_async 或文档中查看具体使用方法。
+
+  (:commit:`674bee7e0cdf18bf4259d4565cd4eaa291b49584`)
+
+- 添加 mq(pika) 管道的集群支持。
+
+  (:commit:`1519296eef3df55d2c2a3b9a1273e50500afc075`)
+
+
+Code optimizations
+------------------
+
+- mq pipeline 场景下的 .conf [mq] 部分配置更清晰。
+
+  (:commit:`5298b94973721a6ce984e54c35f9c21316d6168e`)
+
+- 固定 ci 的依赖库版本，使测试更稳定。
+
+  (:commit:`ba0ed58dc783c8bf210edaa03b1fdc8c16b3e911`)
+
+AyugeSpiderTools 3.11.1 (2025-01-31)
+====================================
+
+Deprecations
+------------
+
+- 删除 ROBOTSTXT_OBEY 模式配置。
+
+  (:commit:`04ebb6759cc15ef921eb778a7be6d39bb6c3b468`)
+
+
+Code optimizations
+------------------
+
+- 生成模版中添加日志 remove 示例。
+
+  (:commit:`974b2dd973998fbd2795305c827ebe14a750d007`)
+- 添加 AiohttpRequest 参数弃用警告。
+
+  (:commit:`3d34e9913529683bb7d4295b240f1bc0bf529f7a`)
+- 完善 poetry 开发流程。
+
+  (:commit:`8c82a6bb020f124751e088cfb2c150059b31df0f`)
+- 优化 VIT_DIR 的获取方式。
+
+  (:commit:`9a978e7dbd68e0b54cf06d97e22f3027fcd49fd2`)
+
+  (:commit:`ecbdbb0c860c14292769a100a6f7e55f4a909edd`)
+- middlewares 和 pipelines 模块添加延迟加载功能。
+
+  (:commit:`37ba57bca3d813f6e6f5aa93f40871c4e0dd8900`)
+- 将文档格式由 md 转为 rst。
+
+  (:commit:`f78e4b89cd0bdacb2560b5be5f71681cd915cd7c`)
+- 添加和优化 pyupgrade，Makefile，exception 模块。
+
+  (:commit:`b84d6b9ccaa865c669056420c0e275714a60854a`)
+
+  (:commit:`4251401f6e761e189cceeb74608360d151547208`)
+
+  (:commit:`9e266c0551bf2e0d1e84faebbf04209d04ff2def`)

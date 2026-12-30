@@ -1,0 +1,420 @@
+==================
+2024 Release notes
+==================
+
+AyugeSpiderTools 3.11.0 (2024-11-29)
+====================================
+
+Deprecations
+------------
+
+- 移除对 python3.8 的支持。
+
+  (:commit:`104a3faa0877a72febd960d110d349ec9be22239`)
+- 不再支持 3.4 及以下版本的 `mongodb` 的存储，
+
+  (:commit:`2874aabadb5149cbc376aa78e78077555309084b`)
+
+New features
+------------
+
+- scrapy 依赖更新为最新的 2.12.0。
+
+  (:commit:`c3cf229179e86fab4b7800bbd8dacfb408382f83`)
+- 升级 aiohttp 依赖版本，解决升级后的兼容问题。
+
+  (:commit:`9f6b68e77ffed45d6a2721678573b9fc9c63700e`)
+
+  (:commit:`62160a8e3b3eb355a429bbaedfc6d05e771368ab`)
+
+Bug fixes
+---------
+
+- 解决 psycopg 相关依赖可能存在的冲突问题。
+
+  (:commit:`a267c03aec55ed63a16926f90cf3d22e9ca20611`)
+
+Code optimizations
+------------------
+
+- 项目改为基于 python 3.9 开发，将涉及到的开发代码，ci/cd，测试等工具都改为 3.9 的特性。
+
+  (:commit:`1e44c3f9f4fee29f305da929413b2aa1774e319b`)
+
+AyugeSpiderTools 3.10.1 (2024-10-19)
+====================================
+
+Deprecations
+------------
+
+- mongodb 场景统一存储相关的代码逻辑，且更新方式由之前 update_many 改为更正常的 update_one 的规则。
+
+  (:commit:`8af915f65fa021a97b2eeaf9893167f511ce81b9`)
+
+.. note::
+
+   - 虽然此版本为 patch 升级，但还请在虚拟环境中自行测试后再确认是否升级。
+
+New features
+------------
+
+- 无。
+
+Bug fixes
+---------
+
+- 解决 macOS 低版本的依赖兼容问题，优化依赖管理；解决 mongodb 存储在 py3.11 及以上场景时 motor 和 \
+  pymongo 的版本冲突造成的运行报错。
+
+  (:commit:`a52755fc1e3b75728f09a04017b5907afa161624`)
+
+Code optimizations
+------------------
+
+- 整理代码风格。
+
+  (:commit:`c080c3ccf0e0796c728dc8e25562b2d90f79e72d`)
+
+  (:commit:`213009271ab66ce6ec846462db0db0afe0f068dd`)
+
+<hr>
+
+AyugeSpiderTools 3.10.0 (2024-10-01)
+====================================
+
+Deprecations
+------------
+
+- 将 ``ayugespidertools.common.utils`` 中 ``ToolsForAyu`` 修改为 Tools。
+
+  (:commit:`73703a0cbf26e53813bb58db83e89fe55486a3e1`)
+
+- 删除 ``AiohttpFormRequest``，``AiohttpRequestArgs``，改为更简洁的 ``AiohttpRequest`` 且与 \
+  aiohttp 请求参数一致。
+
+  (:commit:`1a7b1000fe32abe249007533a65f891bd989aee9`)
+
+- 整理并统一了 ``ayugespidertools.common.multiplexing`` 中 ReuseOperation 的函数参数名。
+
+  (:commit:`1cad13a94449dafa2f988fdd825fe282c2368dec`)
+
+.. note::
+
+   - 以上变动比较影响用户的是 AiohttpRequest 的部分，为不兼容的重构部分。其它部分如果未在项目中使用则\
+     完全不影响库的正常运行。
+   - AiohttpRequest 新功能介绍文档请在 :ref:`ayugespidertools aiohttp <topics-downloader-middleware-aiohttp>` 中查看。
+
+New features
+------------
+
+- 升级 ua 数据为新版本，并且将其放入 data 中的 browsers.json 文件中，修改获取 ua 的方式。
+
+  (:commit:`7d08f853a7ca0ad9b860a8cc0e550c1b0b66e2f0`)
+
+  (:commit:`7a905a3403801bb6ed0d453d6d87698eb0fd4ce4`)
+
+- oss 上传文件资源场景支持列表类型，现在可通过 mongodb 存储场景将 oss 相关的 AyuItem 字段设置为列表\
+  类型，在 `demo_oss_super <https://github.com/shengchenyang/DemoSpider/blob/3.10.x/DemoSpider/spiders/demo_oss_super.py>`_ \
+  中查看示例。
+
+  (:commit:`5946c54144f30503090d7f09ec6a88a0b66427f9`)
+
+  (:commit:`e553152773f9fe7aee1fdd118a9bb6327daf52ef`)
+
+- 增加从 VIT_DIR 中 .conf 的 ini 配置解析方法 get_cfg，以方便配置统一存放管理和保护隐私，在 \
+  `demo_conf <https://github.com/shengchenyang/DemoSpider/blob/3.10.x/DemoSpider/spiders/demo_conf.py>`_ \
+  中查看示例。
+
+  (:commit:`dd2485bf28ddf4cc9a08b464f9baf7af39bf7587`)
+
+- aiohttp 请求方式改为更人性化的，且与 aiohttp 请求参数保持一致的体验。以减少用户使用，理解和维护成本。
+
+  (:commit:`1cad13a94449dafa2f988fdd825fe282c2368dec`)
+
+.. note::
+
+   - 其它存储场景的 oss 暂不支持列表形式，需自行实现，可自行按照示例添加自行打包。
+
+Bug fixes
+---------
+
+- 修复轨迹生成时关于抖动出错的问题。
+
+  (:commit:`6ad69583647fc3a4261f7a4ad4521c22580cc1ab`)
+
+- 修复自使用的 json 解析方法的错误。
+
+  (:commit:`a1d7aac2c826807c4838e4fbd31de6e637cab963`)
+
+.. note::
+
+   - 这里的问题修复都是非框架主要功能，不影响 scrapy 的扩展功能使用。
+
+Code optimizations
+------------------
+
+- 升级 aiohttp 依赖版本。
+
+  (:commit:`5b448e5991cd7e26b6702cdbd1bfcacc9b3ebcce`)
+
+- Makefile 添加 git 相关的配置。
+
+  (:commit:`6304b772b14daf0880b591e82ff182a66c77bd2e`)
+
+- 解决文档 ``Edit on GitHub`` 出现的链接不对的问题。
+
+  (:commit:`6a79f617eb8d0e6834f673199d1ab08f68681df3`)
+
+- 文档完善贡献部分。
+
+  (:commit:`842300ad38afd9169e70e2c839128d282a120508`)
+
+- 优化 get_items_except_keys 方法，提升效率。
+
+  (:commit:`d2181444982995421f34c406e51ca0a053f9db1f`)
+
+<hr>
+
+AyugeSpiderTools 3.9.8 (2024-05-17)
+===================================
+
+Deprecations
+------------
+
+- 删除新建项目中 pyproject.toml 模板。
+
+  (:commit:`bb0adf3083cfdbeace76ddb96c9ac35a6dc4f76d`)
+
+- 删除新建项目中 run.py, run.sh, README.md, requirements.txt 模板的过度设计，不影响程序功能，按需\
+  自行添加。
+
+  (:commit:`2a02faa385069ac3a93194296c326dc31228c47b`)
+
+  (:commit:`cb1393f70f49e4f956adecc4be5126871a97c3df`)
+
+- 更新 spider 模板内容，保证示例的稳定，为了通用性去除 type hint（请按需自行添加，DemoSpider 项目中\
+  有示例），并规避一些问题等。
+
+  (:commit:`7dc45fda8af3270d713fc21d9feda3ca8d6ea739`)
+
+- EncryptOperation 改名为 Encrypt，不影响库的使用。
+
+  (:commit:`5e529ca3eb625637894712a3972ba95a612c1526`)
+
+- 删除库中未使用的 get_files_from_path 方法。
+
+  (:commit:`e0d04d27a5b1a58eabe785485ed3402f0748c892`)
+
+.. note::
+
+   - 此弃用和变动并不影响项目中的功能，只涉及一些自动生成的多余配置文件，运行文件等，这些为过度设计（不应\
+     替用户强行决定，且未做到完美适配）。
+   - 比较喜欢完整项目模版的开发者，则可选择通过 `LazyScraper <https://github.com/shengchenyang/LazyScraper>`_ \
+     项目来更方便地生成项目模版。
+
+New features
+------------
+
+- 同步更新 scrapy 依赖版本为 2.11.2。
+
+  (:commit:`1618654d4c2b9bd4032a52844e29abe17d2ee532`)
+
+Bug fixes
+---------
+
+- 无。
+
+Code optimizations
+------------------
+
+- requests 相关代码更换为 urllib 方式。
+
+  (:commit:`f01403012bcebce0e49c27840dff446aa7ef70fd`)
+
+  (:commit:`5cd28ccd6f38d1a37b2d57cf7bc1306c13173d1e`)
+
+- .conf 模板格式整理，修改模板为英文，以解决中英文混编下的格式问题。
+
+  (:commit:`f6f0e43bd5fcced5f724882606941fd033a56156`)
+
+  (:commit:`01d02a19ee275fe80c52d696dee39500d35c9581`)
+
+  (:commit:`8ded926de0a04680ce91fd07bfde36d478bfda5e`)
+
+- 添加 .editorconfig 配置。
+
+  (:commit:`d175c6e0ddfaf3dcc105c62ada422c9f907388cb`)
+
+- `poetry` 依赖更新。
+
+  (:commit:`f78354616c3e95d8e00238e8970fe332373a0273`)
+
+- 文档更新。
+- mongodb 存储场景中 pymongo 依赖版本及应用场景的判定逻辑修改，由通过 py 版本来判定改为由 pymongo 依\
+  赖版本来判定。目前本库在 py3.11 及以上还是会安装 ``^4.5.0`` 版本的 pymongo，不影响旧项目功能。
+
+  (:commit:`625ad1cf3a16463aa77744b7ce4d46f94f056bab`)
+
+.. note::
+
+   补充解释：若 py 3.11 及以上则使用 ``^4.5.0`` 版本的 pymongo 来支持 3.6 及以上版本的 MongoDB 来\
+   解决 motor 的异步存储问题；若 py3.11 以下则使用 3.13.0 的 pymongo 版本来与目前一致。(:issue:`11`)
+
+<hr>
+
+AyugeSpiderTools 3.9.7 (2024-03-08)
+===================================
+
+Deprecations
+------------
+
+- 无。
+
+New features
+------------
+
+- oss 场景添加是否保存完整链接的配置 full_link_enable，默认 false，不影响旧项目。
+
+  (:commit:`009ac20a4db55069c4b0cee5822834e42e21ba00`)
+
+- oss 场景不再需要手动添加上传的字段是否为空的判断。
+
+  (:commit:`009ac20a4db55069c4b0cee5822834e42e21ba00`)
+
+Bug fixes
+---------
+
+- 修复 `aiohttp` 场景下由于目标网站未遵守编码时可能会出现的编码问题。
+
+  (:commit:`d2772b5960c972c4cc6ee6e6ce541fa00e34a7fb`)
+
+Code optimizations
+------------------
+
+- 添加 aiohttp 可支持的请求方式。
+
+  (:commit:`c7c247e1badf411a149d9d6e1430230ec81e99a8`)
+
+- 优化 oss, file download 场景的 pipeline 示例，减少复杂逻辑。
+
+  (:commit:`b0929d8adba7c4d3ce2c7064a56656825d8802b7`)
+
+  (:commit:`f0f1b2f61e449e30812d7410e55652d4fcb42169`)
+
+- 测试场景增加剔除无关代码块的规则。
+
+  (:commit:`3e0ce949340b8d27f95d86ecbcbd8bf04e85cccd`)
+
+- 代码风格统一，补充缺失的 type hint，提升开发体验。
+
+<hr>
+
+AyugeSpiderTools 3.9.6 (2024-02-18)
+===================================
+
+Deprecations
+------------
+
+- 无。
+
+New features
+------------
+
+- 无。
+
+Bug fixes
+---------
+
+- 修复 mysql 存储引擎 engine 参数未生效的问题。
+
+  (:commit:`1240e375dd4e1bc7c87ba876a3cc8faf34b8695f`)
+
+Code optimizations
+------------------
+
+- 更新 aiohttp 依赖库版本以解决破坏兼容性的问题，同步更新 scrapy 依赖版本。
+
+  (:commit:`3f0dc5ada3a9742eff54e8a77c03a4fb7906795d`)
+
+  (:commit:`246c824813b4ffdc844b0df26a9e944a467fb9ea`)
+
+- 文档更新。
+
+<hr>
+
+AyugeSpiderTools 3.9.5 (2024-01-30)
+===================================
+
+Deprecations
+------------
+
+- 无。
+
+New features
+------------
+
+- mysql 场景添加 odku_enable 配置来设置是否开启 ON DUPLICATE KEY UPDATE 功能。
+
+  (:commit:`25d71ddb789c71f3f570f85576ff225aeaf58d7b`)
+
+- 添加 oss pipeline 的示例，请在 DemoSpider 中 demo_oss 和 demo_oss_sec 查看具体使用方法。
+
+  (:issue:`16`)
+
+Bug fixes
+---------
+
+- 解决文件下载不支持多字段下载的问题，请在 DemoSpider 中 demo_file 和 demo_file_sec 查看具体使用方法。
+
+  (:commit:`f836f02d3c15b57623851888c0451ea0bfe8c631`)
+
+  (:commit:`f504c45b86f2e328e2a9bb9f61328b693a571b52`)
+
+- 解决远程配置管理中缺失的 `mongodb:uri` 优先级设置。
+
+  (:commit:`51ea7da83c81fe97ea5cd6a6500fdb7fc3fa233b`)
+
+Code optimizations
+------------------
+
+- mq 场景添加关闭链接处理。
+
+  (:commit:`ac54fd0a7611a8e63b46689da83718a9cebdb013`)
+
+- 更新 readthedocs 中的教程指南，以方便快速上手。
+- 更新部分依赖库版本。
+
+<hr>
+
+AyugeSpiderTools 3.9.4 (2024-01-10)
+===================================
+
+Deprecations
+------------
+
+- 无。
+
+New features
+------------
+
+- 添加 `elasticsearch` 支持，具体示例请在 `DemoSpider` 中 `demo_es` 和 `demo_es_async` 查看。
+
+  (:issue:`15`)
+
+  (:commit:`c4d048ee74c7246760e2ba91ef2844a5dd3540d7`)
+
+  (:commit:`7651dd32974f6362b9a2dbc8e7258a5528d98858`)
+
+Bug fixes
+---------
+
+- 无。
+
+Code optimizations
+------------------
+
+- mypy check。
+
+  (:commit:`785e36a5a85b141168ce24bfae9efe605ac05c36`)
+
+<hr>
