@@ -42,21 +42,46 @@ Demo Project: https://github.com/shengchenyang/DemoSpider
 
 .. container::
 
+   .. rubric:: Proxy-Seller
+
    |proxy-seller|
 
    .. |proxy-seller| image:: https://raw.githubusercontent.com/shengchenyang/AyugeSpiderTools/master/artwork/proxy-seller.png
       :target: https://proxy-seller.com/?partner=E267408B50C74008
       :alt: proxy-seller
-      :width: 150px
+      :width: 160px
 
    .. pull-quote::
       `Proxy-Seller`_ offers residential, mobile, ISP and datacenter proxies with HTTP(S) \
       and SOCKS5 support and country and city targeting, and can be used with Scrapy proxy \
       middleware. Use promo code ``HOPLY15`` at checkout for a discount.
 
-Link: https://proxy-seller.com/?partner=E267408B50C74008
+   Link: https://proxy-seller.com/?partner=E267408B50C74008
 
-Promo Code: HOPLY15
+   Promo Code: HOPLY15
+
+----------------------------------------------------------------------------------------
+
+.. container::
+
+   .. rubric:: RDP.Monster
+
+   |rdp.monster|
+
+   .. |rdp.monster| image:: https://rdp.monster/kit/en/classic-728w90.gif
+      :target: https://rdp.monster/?ref=E20D0798
+      :alt: rdp.monster: Windows RDP & VPS
+      :width: 728px
+      :height: 90px
+
+   .. pull-quote::
+      `rdp.monster`_: Windows RDP and Linux VPS for running your spiders 24/7: ready in \
+      about 10 seconds, no KYC, pay with Alipay or crypto. 10% off your first order with \
+      code ``AYUGE10``.
+
+   Link：https://rdp.monster/?ref=E20D0798
+
+   Promo Code: AYUGE10
 
 Overview
 ========
@@ -354,3 +379,4 @@ Support & Contribute
 .. _Issues: https://github.com/shengchenyang/AyugeSpiderTools/issues
 .. _PR: https://ayugespidertools.readthedocs.io/en/latest/additional/contributing.html
 .. _Proxy-Seller: https://proxy-seller.com/?partner=E267408B50C74008
+.. _rdp.monster: https://rdp.monster/?ref=E20D0798
