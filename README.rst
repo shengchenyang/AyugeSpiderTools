@@ -42,20 +42,44 @@
 
 .. container::
 
+   .. rubric:: Proxy-Seller
+
    |proxy-seller|
 
    .. |proxy-seller| image:: https://raw.githubusercontent.com/shengchenyang/AyugeSpiderTools/master/artwork/proxy-seller.png
       :target: https://proxy-seller.com/?partner=E267408B50C74008
       :alt: proxy-seller
-      :width: 150px
+      :width: 160px
 
    .. pull-quote::
       `Proxy-Seller`_ 提供住宅、移动、ISP 和数据中心代理，支持 HTTP(S) 和 SOCKS5，可按国家和城市选择\
       出口 IP，可直接配合 Scrapy 的代理中间件使用。下单时使用优惠码 ``HOPLY15`` 可享折扣。
 
-链接：https://proxy-seller.com/?partner=E267408B50C74008
+   链接：https://proxy-seller.com/?partner=E267408B50C74008
 
-长期优惠码：HOPLY15
+   长期优惠码：HOPLY15
+
+----------------------------------------------------------------------------------------
+
+.. container::
+
+   .. rubric:: RDP.Monster
+
+   |rdp.monster|
+
+   .. |rdp.monster| image:: https://rdp.monster/kit/zh/classic-728w90.gif
+      :target: https://rdp.monster/zh/?ref=E20D0798
+      :alt: rdp.monster: Windows RDP & VPS
+      :width: 728px
+      :height: 90px
+
+   .. pull-quote::
+      `rdp.monster`_ 提供 Windows RDP 和 Linux VPS，用于 24/7 运行你的程序：大约 10 秒就准备好，无需 \
+      KYC，支付宝或加密货币付款即可。新客户下单时使用优惠码 ``AYUGE10`` 可享折扣。
+
+   链接：https://rdp.monster/zh/?ref=E20D0798
+
+   长期优惠码：AYUGE10
 
 概述
 =======
@@ -328,3 +352,4 @@ scrapy.Item 等地方，可方便地自定义数据更新/去重规则；有统�
 .. _Issues: https://github.com/shengchenyang/AyugeSpiderTools/issues
 .. _PR: https://ayugespidertools.readthedocs.io/en/latest/additional/contributing.html
 .. _Proxy-Seller: https://proxy-seller.com/?partner=E267408B50C74008
+.. _rdp.monster: https://rdp.monster/zh/?ref=E20D0798
