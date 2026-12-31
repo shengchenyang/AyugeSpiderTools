@@ -20,3 +20,14 @@ AyugeSpiderTools 3.19.2 (Preview: TBD)
 安装预发布包。
 
 ... ...
+
+Older releases
+==============
+
+.. toctree::
+   :maxdepth: 1
+
+   2026 <news/2026>
+   2025 <news/2025>
+   2024 <news/2024>
+   2023 <news/2023>
